@@ -18,11 +18,11 @@ const AuthContext = createContext<AuthContextData | undefined>(undefined);
 export function AuthProvider({ children }: {children: React.ReactNode}) {
 
     const [user, setUser] = useState<{name: string, email: string, role: string} | null>(() => {
-        const stored = localStorage.getItem("@parktech:user");
+        const stored = localStorage.getItem("@EliteHome:user");
         return stored ? JSON.parse(stored) : null;
     });
     const [token, setToken] = useState<string | null>(() => {
-        const TokenStored = localStorage.getItem("@parktech:token");
+        const TokenStored = localStorage.getItem("@EliteHome:token");
         return TokenStored ? TokenStored : null;
     });
     const [isLoading, setIsLoading] = useState(true);
@@ -31,17 +31,17 @@ export function AuthProvider({ children }: {children: React.ReactNode}) {
 
     useEffect(() => {
         if (user) {
-            localStorage.setItem("@parktech:user", JSON.stringify(user));
+            localStorage.setItem("@EliteHome:user", JSON.stringify(user));
         } else {
-            localStorage.removeItem("@parktech:user");
+            localStorage.removeItem("@EliteHome:user");
         }
     }, [user]);
 
     useEffect(()=> {
         if (token) {
-            localStorage.setItem("@parktech:token", token);
+            localStorage.setItem("@EliteHome:token", token);
         } else {
-            localStorage.removeItem("@parktech:token");
+            localStorage.removeItem("@EliteHome:token");
         }
     }, [token]);
 
